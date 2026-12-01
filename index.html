@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Test gratis de 2 minutos: descubre si te toca endoscopia y/o colonoscopia. Gastrolap, Cartagena.">
+<title>Test Digestivo Gastrolap</title>
+<link rel="icon" type="image/png" href="logo-gastrolap.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: una columna tipo app móvil; colores y tipografía de la marca Gastrolap (azul marino, cian, verde) */
+:root{
+  --bg:#F3F8FA; --surface:#FFFFFF; --ink:#13232D; --muted:#5A6B73; --line:#E1E8EC;
+  --brand:#0A334A; --brand-ink:#FFFFFF; --brand-soft:#E3F4FB; --cyan:#0E8FBF; --leaf:#7AC943;
+  --red:#C2412D; --red-soft:#FBE6E1; --amber:#B7790B; --amber-soft:#FCF0D6; --green:#2E7D4F; --green-soft:#E7F5DD;
+  --wa:#1FA855;
+  --display:"Montserrat", "Avenir Next", "Segoe UI", Arial, sans-serif;
+  --body:"Montserrat", "Avenir Next", "Segoe UI", Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#06212F; --surface:#0C2E40; --ink:#E6F1F5; --muted:#9FBFCC; --line:#1A4459;
+  --brand:#1FB0E3; --brand-ink:#06212F; --brand-soft:#0F3D52; --cyan:#4CC6F0; --leaf:#8FD65C;
+  --red:#F08A75; --red-soft:#3A1E19; --amber:#E9B44C; --amber-soft:#36290F; --green:#8FD65C; --green-soft:#17331F; --wa:#3BC172;
+  color-scheme:dark}
+  :root:not([data-theme="light"]) .logo-light{display:none}
+  :root:not([data-theme="light"]) .logo-dark{display:block}}
+:root[data-theme="dark"]{
+  --bg:#06212F; --surface:#0C2E40; --ink:#E6F1F5; --muted:#9FBFCC; --line:#1A4459;
+  --brand:#1FB0E3; --brand-ink:#06212F; --brand-soft:#0F3D52; --cyan:#4CC6F0; --leaf:#8FD65C;
+  --red:#F08A75; --red-soft:#3A1E19; --amber:#E9B44C; --amber-soft:#36290F; --green:#8FD65C; --green-soft:#17331F; --wa:#3BC172;
+  color-scheme:dark}
+:root[data-theme="dark"] .logo-light{display:none}
+:root[data-theme="dark"] .logo-dark{display:block}
+.logo-dark{display:none}
+.brandbar img{height:42px;width:auto}
+.hero h1 span{color:var(--cyan)}
+.hero::before{content:"";width:40px;height:4px;border-radius:4px;background:var(--leaf)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.contact div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:.85rem;color:var(--muted)}
+.contact b{display:block;color:var(--ink);font-size:.9rem}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.15}
+h1{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:800}
+h2{font-size:1.4rem;font-weight:800}
+h3{font-size:1.08rem;font-weight:600}
+p{margin:0}
+.brandbar{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;color:var(--brand);letter-spacing:.02em}
+.logo{width:34px;height:34px;border-radius:10px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:1rem}
+.hero{display:flex;flex-direction:column;gap:12px}
+.hero p{color:var(--muted);max-width:60ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:.8rem;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:16px}
+.progress{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+.steplabel{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.hint{font-size:.9rem;color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg)}
+.opt input{margin-top:4px;width:20px;height:20px;accent-color:var(--brand);flex:none}
+.opt:has(input:checked){border-color:var(--brand);background:var(--brand-soft)}
+.opt:focus-within{outline:2px solid var(--brand);outline-offset:2px}
+input[type=number]{font:inherit;font-size:1.4rem;width:140px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+input[type=number]:focus{outline:2px solid var(--brand);outline-offset:1px}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:13px 18px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.primary{background:var(--brand);color:var(--brand-ink)}
+.ghost{background:transparent;color:var(--brand);border:1.5px solid var(--line)}
+.wa{background:var(--wa);color:#fff;width:100%;font-size:1.05rem}
+button:focus-visible,.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.err{color:var(--red);font-size:.9rem;font-weight:600}
+.light{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:14px}
+.light .dot{width:18px;height:18px;border-radius:50%;flex:none;margin-top:5px}
+.light.r{background:var(--red-soft)} .light.r .dot{background:var(--red)}
+.light.a{background:var(--amber-soft)} .light.a .dot{background:var(--amber)}
+.light.g{background:var(--green-soft)} .light.g .dot{background:var(--green)}
+.light .tag{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.light.r .tag{color:var(--red)} .light.a .tag{color:var(--amber)} .light.g .tag{color:var(--green)}
+.light ul{margin:6px 0 0;padding-left:18px}
+.light li{margin:2px 0}
+.lights{display:flex;flex-direction:column;gap:12px}
+.urg{border-left:4px solid var(--red);padding:10px 14px;background:var(--red-soft);border-radius:0 10px 10px 0;font-size:.92rem}
+.note{font-size:.82rem;color:var(--muted)}
+.tabs{display:flex;gap:6px;background:var(--bg);border:1px solid var(--line);padding:4px;border-radius:12px}
+.tabs button{flex:1;background:transparent;color:var(--muted);padding:10px 8px;font-size:.92rem}
+.tabs button[aria-selected=true]{background:var(--surface);color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.fact{background:var(--bg);border-radius:12px;padding:12px;text-align:center}
+.fact b{display:block;font-family:var(--display);font-size:1.3rem;color:var(--brand)}
+.fact span{font-size:.78rem;color:var(--muted)}
+details{border-top:1px solid var(--line);padding-top:12px}
+details summary{cursor:pointer;font-weight:700}
+details p,details ul{margin-top:8px;color:var(--muted)}
+details ul{padding-left:18px}
+.myth{display:flex;flex-direction:column;gap:10px}
+.myth div{padding:12px 14px;background:var(--bg);border-radius:12px}
+.myth s{color:var(--muted)}
+footer{font-size:.78rem;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+footer ol{padding-left:18px;margin:0}
+@media (max-width:420px){.facts{grid-template-columns:1fr 1fr 1fr}.fact b{font-size:1.1rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="brandbar" style="justify-content:space-between;flex-wrap:wrap">
+    <a href="https://graceful-axolotl-74d2aa.netlify.app/" style="display:flex">
+    <img class="logo-light" src="logo-gastrolap.png" alt="Gastrolap – Gastroenterología y Manejo de la Obesidad">
+    <img class="logo-dark" src="logo-gastrolap-blanco.png" alt="Gastrolap"></a>
+    <a href="https://graceful-axolotl-74d2aa.netlify.app/" style="color:var(--brand);font-weight:700;text-decoration:none;font-size:.92rem">← Volver al inicio</a>
+  </div>
+
+  <section class="hero">
+    <h1>¿Te toca endoscopia <span>y/o colonoscopia?</span></h1>
+    <p>Responde 6 preguntas en 2 minutos y descubre si es momento de revisar tu estómago o tu colon. El cáncer gástrico y el de colon se curan cuando se encuentran a tiempo.</p>
+    <div class="pills"><span class="pill">Gratis</span><span class="pill">Anónimo</span><span class="pill">2 minutos</span></div>
+  </section>
+
+  <section class="panel" id="quiz" aria-live="polite">
+    <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+    <div id="step"></div>
+    <p class="err" id="err" hidden></p>
+    <div class="nav">
+      <button class="ghost" id="back" type="button">Atrás</button>
+      <button class="primary" id="next" type="button">Siguiente</button>
+    </div>
+  </section>
+
+  <section class="panel" id="result" hidden aria-live="polite">
+    <h2>Tu resultado</h2>
+    <div id="urg"></div>
+    <div class="lights" id="lights"></div>
+    <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3.9 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>
+      <span id="waText">Hablar con Gastrolap por WhatsApp</span>
+    </a>
+    <p class="note" id="waNote" hidden>Número de WhatsApp pendiente de configurar.</p>
+    <p class="note">Este test orienta, no diagnostica. Un médico de Gastrolap confirmará si necesitas el examen y cuál.</p>
+    <button class="ghost" id="redo" type="button">Hacer el test de nuevo</button>
+  </section>
+
+  <section class="panel" id="learn">
+    <h2>Conoce los exámenes</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="t-evda" aria-selected="true" type="button">Endoscopia alta</button>
+      <button role="tab" id="t-colo" aria-selected="false" type="button">Colonoscopia</button>
+    </div>
+    <div id="p-evda">
+      <p>Un tubo delgado y flexible con cámara entra por la boca y revisa esófago, estómago y la primera parte del intestino. Permite tomar biopsias y detectar la bacteria <i>Helicobacter pylori</i>.</p>
+      <div class="facts" style="margin-top:14px">
+        <div class="fact"><b>10–20</b><span>minutos</span></div>
+        <div class="fact"><b>8 h</b><span>de ayuno</span></div>
+        <div class="fact"><b>Sedación</b><span>no sientes dolor</span></div>
+      </div>
+      <details><summary>¿Cómo me preparo?</summary><ul><li>No comer ni beber en las 8 horas previas.</li><li>Ir acompañado: después de la sedación no puedes conducir ese día.</li><li>Informar tus medicamentos, en especial anticoagulantes o para la diabetes.</li></ul></details>
+    </div>
+    <div id="p-colo" hidden>
+      <p>Un tubo flexible con cámara recorre todo el colon. Además de ver, permite <b>retirar pólipos en el mismo momento</b>, antes de que se conviertan en cáncer.</p>
+      <div class="facts" style="margin-top:14px">
+        <div class="fact"><b>20–40</b><span>minutos</span></div>
+        <div class="fact"><b>1 día</b><span>de preparación</span></div>
+        <div class="fact"><b>Sedación</b><span>no sientes dolor</span></div>
+      </div>
+      <details><summary>¿Cómo me preparo?</summary><ul><li>Dieta baja en fibra los días previos y líquidos claros el día anterior.</li><li>Tomar el laxante exactamente como te lo indique Gastrolap: un colon limpio hace el examen más seguro y preciso.</li><li>Ir acompañado e informar tus medicamentos.</li></ul></details>
+    </div>
+    <h3>Mitos frecuentes</h3>
+    <div class="myth">
+      <div><s>"Duele mucho."</s><br>Con sedación la mayoría de personas duerme durante el examen y no recuerda nada.</div>
+      <div><s>"Si no tengo síntomas, no lo necesito."</s><br>El cáncer de colon y el gástrico pueden no dar síntomas al inicio. Por eso se buscan antes.</div>
+      <div><s>"Es peligroso."</s><br>Son exámenes ambulatorios y seguros, con complicaciones poco frecuentes.</div>
+      <div><s>"La bacteria del estómago no importa si no molesta."</s><br>La <i>Helicobacter pylori</i> es la principal causa prevenible de cáncer de estómago. Tratarla reduce ese riesgo entre 36 % y 46 %.</div>
+      <div><s>"Una prueba de sangre reemplaza la colonoscopia."</s><br>Las pruebas en sangre detectan menos lesiones tempranas. La colonoscopia ve todo el colon y quita los pólipos en el mismo momento.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p><b>Privacidad:</b> tus respuestas no se guardan ni se envían a ningún lugar. Solo se usan en tu dispositivo para mostrarte el resultado. Si decides escribirnos por WhatsApp, tú eliges qué compartir.</p>
+    <p><b>Basado en:</b></p>
+    <ol>
+      <li>Asociación Colombiana de Gastroenterología. Guía de práctica clínica para el tamizaje de cáncer colorrectal: actualización 2025.</li>
+      <li>Asociación Colombiana de Gastroenterología. Guía de práctica clínica para el diagnóstico y tratamiento de la infección por Helicobacter pylori en adultos: actualización 2025.</li>
+      <li>American Cancer Society. Colorectal cancer screening: guideline update, 2026.</li>
+      <li>Ministerio de Salud y Protección Social. Resolución 3280 de 2018.</li>
+      <li>Sociedad Americana de Endoscopia Gastrointestinal (ASGE): endoscopia en el paciente bariátrico.</li>
+    </ol>
+    <div class="contact">
+      <div><b>Citas por WhatsApp</b><span style="user-select:all">314 702 0871</span><br>Lunes a viernes, 8:00 a. m. a 5:00 p. m.</div>
+      <div><b>Sede</b>Cra. 21C n.º 29C-28, Pie de la Popa, Cartagena</div>
+      <div><b>Instagram</b><a href="https://www.instagram.com/gastrolap_ips/" target="_blank" rel="noopener" style="color:var(--cyan)">@gastrolap_ips</a></div>
+    </div>
+    <p>Centro de Laparoendoscopia y Manejo de la Obesidad S.A.S. · NIT 900.329.923-1</p>
+  </footer>
+</div>
+
+<script>
+const WHATSAPP = "573147020871";
+
+const steps = [
+  {id:"age", type:"age", q:"¿Cuántos años tienes?", hint:"Este test es para personas de 18 años o más."},
+  {id:"alarm", q:"¿Tienes alguno de estos síntomas?", hint:"Marca todos los que apliquen.", opts:[
+    ["blood_low","Sangre en las heces o heces negras como alquitrán"],
+    ["blood_up","Vómito con sangre o como cuncho de café"],
+    ["weight","Pérdida de peso sin hacer dieta"],
+    ["swallow","Dificultad o dolor para tragar"],
+    ["vomit","Vómito que se repite por días"],
+    ["anemia","Te han dicho que tienes anemia o la hemoglobina baja"],
+    ["bowel","Cambio en tu forma de ir al baño (diarrea o estreñimiento) por más de un mes"],
+    ["none","Ninguno"]]},
+  {id:"upper", q:"¿Tienes alguna de estas molestias de estómago?", hint:"Marca todas las que apliquen.", opts:[
+    ["dyspepsia","Dolor, ardor o llenura en la boca del estómago, varias veces por semana, por más de un mes"],
+    ["reflux","Agrieras o reflujo dos o más veces por semana"],
+    ["refluxlong","He tenido reflujo por más de 5 años"],
+    ["none","Ninguna"]]},
+  {id:"family", q:"¿Y en tu familia?", hint:"Papá, mamá, hermanos o hijos. Marca todo lo que aplique.", opts:[
+    ["fam_gastric","Alguno tuvo cáncer de estómago"],
+    ["fam_colon","Alguno tuvo cáncer de colon o recto, o pólipos en el colon"],
+    ["hp_home","Alguien que vive conmigo tiene o tuvo la bacteria Helicobacter pylori"],
+    ["none","Ninguno / no sé"]]},
+  {id:"history", q:"¿Algo de esto aplica para ti?", hint:"Marca todo lo que aplique.", opts:[
+    ["hpylori","Me han encontrado la bacteria Helicobacter pylori"],
+    ["hp_nocheck","Tuve Helicobacter pylori y no me hicieron una prueba de control para saber si me curé"],
+    ["atrophy","Me dijeron que tengo gastritis atrófica o metaplasia"],
+    ["polyps","Me han quitado pólipos del colon"],
+    ["ibd","Tengo colitis ulcerativa o enfermedad de Crohn"],
+    ["radio","Recibí radioterapia en el abdomen o la pelvis"],
+    ["obesity","Tengo obesidad o estoy pensando en cirugía para bajar de peso"],
+    ["none","Ninguna"]]},
+  {id:"prev", q:"¿Te has hecho alguno de estos exámenes?", hint:"Marca los que apliquen.", opts:[
+    ["colo10","Colonoscopia normal en los últimos 10 años"],
+    ["fit1","Prueba de sangre oculta en heces en el último año, con resultado normal"],
+    ["fitpos","Prueba de sangre oculta en heces POSITIVA, y todavía no me hago la colonoscopia"],
+    ["evda","Endoscopia alta en los últimos 3 años"],
+    ["none","Ninguno"]]}
+];
+let i = 0; const ans = {age:null};
+steps.forEach(s=>{ if(s.opts) ans[s.id]=new Set(); });
+const $ = id=>document.getElementById(id);
+
+function render(){
+  const s = steps[i];
+  $("bar").style.width = ((i)/steps.length*100)+"%";
+  $("err").hidden = true;
+  let h = `<p class="steplabel">Pregunta ${i+1} de ${steps.length}</p><h2>${s.q}</h2><p class="hint">${s.hint}</p>`;
+  if(s.type==="age"){
+    h += `<div><input type="number" id="ageInput" inputmode="numeric" min="18" max="110" placeholder="Edad" aria-label="Edad en años" value="${ans.age??""}"></div>`;
+  } else {
+    h += `<div class="opts">` + s.opts.map(([v,l])=>`<label class="opt"><input type="checkbox" id="${s.id}-${v}" value="${v}" ${ans[s.id].has(v)?"checked":""}><span>${l}</span></label>`).join("") + `</div>`;
+  }
+  $("step").innerHTML = h;
+  $("back").style.visibility = i===0 ? "hidden" : "visible";
+  $("next").textContent = i===steps.length-1 ? "Ver mi resultado" : "Siguiente";
+  if(s.type==="age"){ const el=$("ageInput"); el.addEventListener("keydown",e=>{if(e.key==="Enter")next();}); }
+  else {
+    $("step").querySelectorAll("input").forEach(cb=>cb.addEventListener("change",()=>{
+      const set=ans[s.id];
+      if(cb.value==="none"&&cb.checked){ set.clear(); set.add("none"); $("step").querySelectorAll("input").forEach(o=>{if(o.value!=="none")o.checked=false;}); }
+      else if(cb.checked){ set.delete("none"); set.add(cb.value); const n=$(`${s.id}-none`); if(n) n.checked=false; }
+      else set.delete(cb.value);
+    }));
+  }
+}
+function showErr(t){ const e=$("err"); e.textContent=t; e.hidden=false; }
+function next(){
+  const s=steps[i];
+  if(s.type==="age"){
+    const v=parseInt($("ageInput").value,10);
+    if(!v||v<1||v>110){ showErr("Escribe tu edad en años, por ejemplo 52."); return; }
+    ans.age=v;
+    if(v<18){ showErr("Este test es para adultos. Si es para un menor de edad, consulta con su pediatra."); return; }
+  } else if(ans[s.id].size===0){ showErr("Marca al menos una opción. Si nada aplica, elige la última."); return; }
+  if(i<steps.length-1){ i++; render(); } else showResult();
+}
+$("next").addEventListener("click",next);
+$("back").addEventListener("click",()=>{ if(i>0){i--;render();} });
+
+function evaluate(){
+  const a=ans.age, has=(k,v)=>ans[k].has(v);
+  const red=[], evda=[], colo=[];
+  // Signos de alarma
+  const upAlarm = has("alarm","blood_up")||has("alarm","swallow")||has("alarm","vomit");
+  const lowAlarm = has("alarm","blood_low")||has("alarm","bowel");
+  const both = has("alarm","weight")||has("alarm","anemia");
+  if(has("alarm","blood_up")) red.push("Vómito con sangre");
+  if(has("alarm","blood_low")) red.push("Sangre en las heces o heces negras");
+  if(has("alarm","weight")) red.push("Pérdida de peso sin explicación");
+  if(has("alarm","swallow")) red.push("Dificultad o dolor para tragar");
+  if(has("alarm","vomit")) red.push("Vómito persistente");
+  if(has("alarm","anemia")) red.push("Anemia");
+  if(has("alarm","bowel")) red.push("Cambio persistente del hábito intestinal");
+  const redStudies=[]; if(upAlarm||both||has("alarm","blood_low")) redStudies.push("endoscopia alta"); if(lowAlarm||both) redStudies.push("colonoscopia");
+  const alarmCount = red.length;
+  if(has("prev","fitpos")){ red.push("Prueba de sangre oculta positiva sin colonoscopia: el estudio debe completarse, idealmente antes de 6 meses"); redStudies.push("colonoscopia"); }
+  const evdaRecent=has("prev","evda");
+  // Endoscopia alta
+  if(has("upper","dyspepsia") && a>=35) evda.push("Molestias de estómago frecuentes y tienes 35 años o más");
+  const highGastric = has("family","fam_gastric")||has("history","hpylori")||has("history","atrophy");
+  if(highGastric && a>=40) evda.push("Tienes factores de riesgo para cáncer gástrico y 40 años o más");
+  if(has("history","atrophy")) evda.push("La gastritis atrófica o la metaplasia necesitan control periódico");
+  if((has("upper","reflux")||has("upper","refluxlong")) && (a>=50 || has("history","obesity") || has("upper","refluxlong"))) evda.push("Reflujo frecuente o de larga duración");
+  if(has("history","obesity")) evda.push("La endoscopia alta es parte de la valoración antes de una cirugía para bajar de peso");
+  // Colonoscopia
+  const fitpos = has("prev","fitpos");
+  const screened = (has("prev","colo10")||has("prev","fit1")) && !fitpos;
+  if(a>=45 && a<=75 && !screened && !fitpos) colo.push("Tienes entre 45 y 75 años y no tienes tamización reciente");
+  if(has("family","fam_colon") && !has("prev","colo10") && !fitpos){
+    if(a>=40) colo.push("Familiar cercano con cáncer o pólipos de colon: la tamización empieza a los 40 años");
+    else colo.push("Familiar cercano con cáncer o pólipos de colon: podrías necesitarla antes de los 40, 10 años antes de la edad en que se lo diagnosticaron. Consulta para saber si ya te toca");
+  }
+  if(has("history","polyps")) colo.push("Antecedente de pólipos: requieren colonoscopias de control");
+  if(has("history","ibd")) colo.push("La enfermedad inflamatoria intestinal requiere vigilancia con colonoscopia");
+  if(has("history","radio")) colo.push("La radioterapia en abdomen o pelvis aumenta el riesgo: consulta para definir cuándo hacer la colonoscopia");
+  // Prueba de aliento para H. pylori
+  const hp=[];
+  if(has("history","hp_nocheck")) hp.push("Todo adulto con Helicobacter pylori debe tratarse y confirmar que se curó");
+  if(has("family","hp_home")) hp.push("Se recomienda tratar a todo el grupo familiar para evitar que la bacteria vuelva");
+  return {red, alarmCount, redStudies:[...new Set(redStudies)], evda:[...new Set(evda)], colo, hp, evdaRecent, age:a, screened};
+}
+function li(arr){ return "<ul>"+arr.map(x=>`<li>${x}</li>`).join("")+"</ul>"; }
+function showResult(){
+  const r=evaluate(); let h="", waMsg="";
+  $("bar").style.width="100%";
+  if(r.red.length){
+    $("urg").innerHTML = r.alarmCount ? `<div class="urg"><b>Si tienes sangrado abundante, desmayo o vómito con sangre, ve a urgencias ahora.</b></div>` : "";
+    h += `<div class="light r"><div class="dot"></div><div><p class="tag">Consulta prioritaria</p><h3>${r.alarmCount?"Tus síntomas necesitan valoración pronto":"Tu estudio necesita completarse pronto"}</h3>${li(r.red)}<p style="margin-top:6px">Es probable que el médico indique <b>${r.redStudies.join(" y ")}</b>. No esperes.</p></div></div>`;
+    waMsg = `Hola Gastrolap. Hice el test digestivo y me salió CONSULTA PRIORITARIA por: ${r.red.join(", ")}. Quiero una cita pronto.`;
+  } else $("urg").innerHTML="";
+  const recs=[];
+  if(r.evda.length){ h += `<div class="light a"><div class="dot"></div><div><p class="tag">Recomendado</p><h3>Endoscopia digestiva alta</h3>${li(r.evda)}${r.evdaRecent?'<p style="margin-top:6px">Como tienes una endoscopia reciente, lleva el resultado a la consulta.</p>':''}</div></div>`; recs.push("endoscopia alta"); }
+  if(r.colo.length){ h += `<div class="light a"><div class="dot"></div><div><p class="tag">Recomendado</p><h3>Colonoscopia</h3>${li(r.colo)}</div></div>`; recs.push("colonoscopia"); }
+  if(r.hp.length){ h += `<div class="light a"><div class="dot"></div><div><p class="tag">Recomendado</p><h3>Prueba de aliento para Helicobacter pylori</h3>${li(r.hp)}<p style="margin-top:6px">Es una prueba sencilla: solo soplas en una bolsa. No requiere sedación.</p></div></div>`; recs.push("prueba de aliento para H. pylori"); }
+  if(!r.red.length && recs.length){ waMsg=`Hola Gastrolap. Hice el test digestivo y me recomienda ${recs.join(", ")}. Quiero información y agendar.`; }
+  if(r.red.length && recs.length){ waMsg += ` También me recomienda ${recs.join(", ")}.`; }
+  if(!r.red.length && !recs.length){
+    let extra = r.age>85 ? "Después de los 85 años no se recomienda la tamización de colon. Si tienes síntomas, consulta." :
+      r.age>75 ? "Entre los 76 y 85 años, la tamización de colon se decide con el médico según tu salud y tus exámenes anteriores." :
+      (ans.age<45 ? `Por tu edad, la tamización de colon empieza a los 45 años. Vuelve a hacer el test entonces${ans.age>=35?" o si aparecen molestias de estómago":""}.` :
+      (r.screened ? "Tu tamización de colon está al día. Repítela en el plazo que te indicaron." : ""));
+    h += `<div class="light g"><div class="dot"></div><div><p class="tag">Sin indicación por ahora</p><h3>Por ahora no se ve necesidad de estos exámenes</h3><p>${extra}</p><p style="margin-top:6px">Consulta si aparece alguno de los síntomas de la pregunta 2.</p></div></div>`;
+    waMsg = "Hola Gastrolap. Hice el test digestivo y quiero más información sobre endoscopia y colonoscopia.";
+  }
+  $("lights").innerHTML=h;
+  if(WHATSAPP){ $("waBtn").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(waMsg)}`; $("waNote").hidden=true; $("waBtn").hidden=false; }
+  else { $("waBtn").hidden=true; $("waNote").hidden=false; }
+  $("quiz").hidden=true; $("result").hidden=false; $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("redo").addEventListener("click",()=>{ i=0; ans.age=null; steps.forEach(s=>{if(s.opts) ans[s.id].clear();}); $("result").hidden=true; $("quiz").hidden=false; render(); });
+
+function tab(which){
+  const e=which==="evda";
+  $("t-evda").setAttribute("aria-selected",e); $("t-colo").setAttribute("aria-selected",!e);
+  $("p-evda").hidden=!e; $("p-colo").hidden=e;
+}
+$("t-evda").addEventListener("click",()=>tab("evda"));
+$("t-colo").addEventListener("click",()=>tab("colo"));
+render();
+</script>
+
+</body>
+</html>
